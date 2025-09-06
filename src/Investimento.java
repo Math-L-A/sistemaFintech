@@ -1,27 +1,24 @@
-public class Investimento {
+public class Investimento extends AplicacaoFinanceira {
     private String tipoInvestimento;
-    private String nomeAplicacao;
     private String nomeBanco;
-    private double valorInvestimento;
     private String dataAplicacao;
     private String dataVencimento;
 
     public Investimento() {}
 
     public Investimento(String tipoInvestimento, String nomeAplicacao, String nomeBanco, double valorInvestimento, String dataAplicacao, String dataVencimento) {
+        super(nomeAplicacao, valorInvestimento);
         this.tipoInvestimento = tipoInvestimento;
-        this.nomeAplicacao = nomeAplicacao;
         this.nomeBanco = nomeBanco;
-        this.valorInvestimento = valorInvestimento;
         this.dataAplicacao = dataAplicacao;
         this.dataVencimento = dataVencimento;
     }
 
     public void aplicar() {
-        System.out.println("Aplicando investimento de R$" + valorInvestimento + " no banco " + nomeBanco);
+        System.out.println("Aplicando investimento de R$" + getValor() + " no banco " + nomeBanco);
     }
 
     public void consultarRendimento() {
-        System.out.println("Consultando rendimento do investimento: " + nomeAplicacao);
+        System.out.println("Consultando rendimento do investimento: " + getNome());
     }
 }

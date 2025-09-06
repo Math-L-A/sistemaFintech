@@ -1,17 +1,12 @@
-public class Recebimento {
-    private double valorRecebimento;
-    private String dataRecebimento;
-    private String descricaoRecebimento;
+public class Recebimento extends Transacao {
 
     public Recebimento() {}
 
-    public Recebimento(double valorRecebimento, String dataRecebimento, String descricaoRecebimento) {
-        this.valorRecebimento = valorRecebimento;
-        this.dataRecebimento = dataRecebimento;
-        this.descricaoRecebimento = descricaoRecebimento;
+    public Recebimento(double valor, String data, String descricao) {
+        super(valor, data, descricao);
     }
 
     public void registrarRecebimento() {
-        System.out.println("Recebimento registrado: " + descricaoRecebimento + " | Valor: R$" + valorRecebimento);
+        System.out.println("Recebimento registrado: " + getDescricao() + " | Valor: R$" + getValor());
     }
 }

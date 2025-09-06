@@ -1,23 +1,22 @@
-public class ObjetivoFinanceiro {
-    private String nomeObjetivo;
+public class ObjetivoFinanceiro extends AplicacaoFinanceira {
     private String descricaoObjetivo;
-    private double valorObjetivo;
     private String dataMeta;
 
     public ObjetivoFinanceiro() {}
 
     public ObjetivoFinanceiro(String nomeObjetivo, String descricaoObjetivo, double valorObjetivo, String dataMeta) {
-        this.nomeObjetivo = nomeObjetivo;
+        super(nomeObjetivo, valorObjetivo);
         this.descricaoObjetivo = descricaoObjetivo;
-        this.valorObjetivo = valorObjetivo;
         this.dataMeta = dataMeta;
     }
 
     public void verificarProgresso() {
-        System.out.println("Verificando progresso do objetivo: " + nomeObjetivo);
+        System.out.println("Verificando progresso do objetivo: " + getNome());
     }
 
     public void adicionarValor(double valor) {
-        System.out.println("Adicionando R$" + valor + " ao objetivo: " + nomeObjetivo);
+        setValor(getValor() + valor);
+        System.out.println("Adicionando R$" + valor + " ao objetivo: " + getNome() +
+                " | Total acumulado: R$" + getValor());
     }
 }

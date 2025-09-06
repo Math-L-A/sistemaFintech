@@ -1,21 +1,16 @@
-public class Gasto {
-    private double valor;
-    private String dataHora;
-    private String descricaoGasto;
+public class Gasto extends Transacao {
 
     public Gasto() {}
 
     public Gasto(double valor, String dataHora, String descricaoGasto) {
-        this.valor = valor;
-        this.dataHora = dataHora;
-        this.descricaoGasto = descricaoGasto;
+        super(valor, dataHora, descricaoGasto); // chama o construtor da superclasse
     }
 
     public void registrarGasto() {
-        System.out.println("Registrando gasto: " + descricaoGasto + " no valor de R$" + valor);
+        System.out.println("Registrando gasto: " + getDescricao() + " no valor de R$" + getValor());
     }
 
     public void exibirGasto() {
-        System.out.println("Gasto: " + descricaoGasto + " | Data: " + dataHora + " | Valor: R$" + valor);
+        System.out.println("Gasto: " + getDescricao() + " | Data: " + getData() + " | Valor: R$" + getValor());
     }
 }
