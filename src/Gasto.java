@@ -3,7 +3,7 @@ public class Gasto extends Transacao {
     public Gasto() {}
 
     public Gasto(double valor, String dataHora, String descricaoGasto) {
-        super(valor, dataHora, descricaoGasto); // chama o construtor da superclasse
+        super(valor, dataHora, descricaoGasto);
     }
 
     public void registrarGasto() {
